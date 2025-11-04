@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>See Your Future — AI Biometric Scan</title>
+    
+<!--
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║  PROJECT: SEE YOUR FUTURE — PRANK SCAN WEB PAGE                               ║
+║  Author: ABHISHEK KUMAR                                                       ║
+║  Contact: dev@abhishekkumar.tech                                              ║
+║  Portfolio: https://i-m-er-abhi.vercel.app                                    ║
+║  Instagram: @naturelensbyabhi                                                 ║
+║  IDENTITY: STUDENT // DESIGNATION: INNOVATOR                                  ║
+║  Operating from: A.M.I.T Shivdham (Adwaita Mission Institute of Technology)   ║
+║  Education: B.Tech, CSE (2024–2028)                                           ║
+║  Skills: Cybersecurity, Ethical Hacking, C, Web Dev, JavaScript, Python       ║
+║  Tech Stack: HTML5, CSS3 (inline), Vanilla JavaScript (ES6+)                  ║
+║  Output: Single merged index.html (all inline — no external dependencies)     ║
+║  Version: 1.0                                                                 ║
+║  Date: 2024-12-19                                                             ║
+║                                                                               ║
+║  ⚠️ PRIVACY & ETHICAL NOTICE:                                                 ║
+║  This is a HARMLESS PRANK for entertainment purposes only.                    ║
+║  NO biometric data is captured, stored, processed, or transmitted.            ║
+║  No user information leaves the browser. Purely client-side visual effect.    ║
+║                                                                               ║
+║  📦 ASSET PLACEHOLDERS:                                                       ║
+║  - meme1.gif, meme2.gif, meme3.gif (replace base64 or paths below)            ║
+║  - logo.svg (inline SVG provided)                                             ║
+║  - Fingerprint & Palm icons (inline SVG)                                      ║
+║  - UPI QR code (base64 placeholder — replace with your actual QR)             ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+-->
+
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   GLOBAL RESET & FUTURISTIC BASE STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Neon Magenta/Purple Palette */
+    --primary-bg: #0a0015;
+    --gradient-start: #1a0033;
+    --gradient-end: #330066;
+    --neon-pink: #ff00ff;
+    --neon-magenta: #ff0080;
+    --neon-purple: #8000ff;
+    --neon-cyan: #00ffff;
+    --text-primary: #ffffff;
+    --text-secondary: #ccccff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --shadow-glow: 0 0 20px rgba(255, 0, 255, 0.5);
+    
+    /* Timing */
+    --transition-speed: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    font-family: 'Segoe UI', 'Orbitron', 'Rajdhani', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 50%, var(--primary-bg) 100%);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    position: relative;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ANIMATED BACKGROUND PARTICLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    border: 1px solid var(--neon-purple);
+    opacity: 0.3;
+    animation: float 10s infinite ease-in-out;
+}
+
+.particle.triangle {
+    width: 0;
+    height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 52px solid var(--neon-magenta);
+    border: none;
+    width: 40px;
+    height: 40px;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    background: transparent;
+    border: 2px solid var(--neon-magenta);
+}
+
+.particle.circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--neon-cyan);
+}
+
+.particle.square {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--neon-purple);
+    transform: rotate(45deg);
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.3; }
+    25% { transform: translate(20px, -30px) rotate(90deg); opacity: 0.6; }
+    50% { transform: translate(-15px, -60px) rotate(180deg); opacity: 0.4; }
+    75% { transform: translate(30px, -40px) rotate(270deg); opacity: 0.7; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCREENS CONTAINER
+   ═══════════════════════════════════════════════════════════════════════════ */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-speed), visibility var(--transition-speed);
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LANDING SCREEN
+   ═══════════════════════════════════════════════════════════════════════════ */
+#landing {
+    text-align: center;
+    padding: 20px;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 30px;
+    filter: drop-shadow(var(--shadow-glow));
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+.headline {
+    font-size: clamp(2.5rem, 10vw, 5rem);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px var(--neon-pink), 0 0 60px var(--neon-magenta);
+    position: relative;
+    display: inline-block;
+}
+
+.headline::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 35px solid var(--neon-magenta);
+    opacity: 0.7;
+    animation: float 3s infinite;
+}
+
+.subtext {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--text-secondary);
+    margin-bottom: 50px;
+    letter-spacing: 0.05em;
+}
+
+.btn {
+    background: linear-gradient(135deg, var(--neon-magenta), var(--neon-purple));
+    border: 2px solid var(--neon-pink);
+    color: var(--text-primary);
+    padding: 18px 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-speed);
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 50px rgba(255, 0, 255, 1), inset 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCANNING SCREEN
+   ═══════════════════════════════════════════════════════════════════════════ */
+#scanning {
+    padding: 20px;
+    text-align: center;
+}
+
+.scan-instruction {
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    margin-bottom: 30px;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 20px var(--neon-cyan);
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.scan-area {
+    position: relative;
+    width: clamp(250px, 60vw, 400px);
+    height: clamp(250px, 60vw, 400px);
+    margin: 40px auto;
+    border: 3px solid var(--neon-purple);
+    border-radius: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 50px rgba(255, 0, 255, 0.3), 0 0 50px rgba(255, 0, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.biometric-icon {
+    width: 60%;
+    height: 60%;
+    opacity: 0.4;
+    animation: iconPulse 2s infinite;
+}
+
+@keyframes iconPulse {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+.scan-line {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--neon-pink), transparent);
+    top: 0;
+    left: 0;
+    animation: scanMove 2s linear infinite;
+    box-shadow: 0 0 20px var(--neon-pink);
+}
+
+@keyframes scanMove {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+.progress-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 30px auto;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring-circle {
+    stroke: var(--neon-magenta);
+    stroke-width: 6;
+    fill: none;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.3s;
+    filter: drop-shadow(0 0 10px var(--neon-magenta));
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--neon-pink);
+    text-shadow: 0 0 20px var(--neon-pink);
+}
+
+.status-message {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-top: 20px;
+    min-height: 30px;
+    letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESULT SCREEN
+   ═══════════════════════════════════════════════════════════════════════════ */
+#result {
+    padding: 20px;
+    text-align: center;
+}
+
+.access-badge {
+    font-size: 2rem;
+    color: #00ff00;
+    text-shadow: 0 0 30px #00ff00;
+    margin-bottom: 30px;
+    animation: badgeFlash 0.8s;
+}
+
+@keyframes badgeFlash {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.meme-container {
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 40px rgba(255, 0, 255, 0.4);
+    animation: slideUp 0.6s;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.meme-image {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+}
+
+.meme-caption {
+    font-size: 1.3rem;
+    color: var(--neon-cyan);
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+body {
+  background: #0a0018;
+  color: white;
+  font-family: sans-serif;
+  text-align: center;
+  padding-top: 50px;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.btn-secondary,
+.doonation-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+  backdrop-filter: blur(6px);
+}
+
+.btn-secondary:hover,
+.doonation-btn:hover {
+  background: linear-gradient(135deg, #ff6b35, #f7931e);
+  color: #000;
+  transform: scale(1.08);
+  box-shadow:  0 0 60px rgba(255, 0, 255, 0.8);
+}
+
+.doonation-btn {
+  background: linear-gradient(9135deg, #ff6b35, #f7931e);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DONATION MODAL
+   ═══════════════════════════════════════════════════════════════════════════ */
+.donation-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    border: 2px solid #ffaa00;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 1000;
+    box-shadow: 0 0 30px rgba(255, 170, 0, 0.6);
+    transition: all var(--transition-speed);
+}
+
+.donation-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 50px rgba(255, 170, 0, 1);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    border: 2px solid var(--neon-pink);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 0 60px rgba(255, 0, 255, 0.8);
+    animation: modalSlide 0.4s;
+}
+
+@keyframes modalSlide {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: all var(--transition-speed);
+}
+
+.modal-close:hover {
+    color: var(--neon-pink);
+    transform: rotate(90deg);
+}
+
+.modal h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 20px var(--neon-cyan);
+}
+
+.upi-id {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: var(--neon-pink);
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.upi-id:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 20px var(--neon-pink);
+}
+
+.qr-code {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.qr-code img {
+    width: 200px;
+    height: 200px;
+    border: 3px solid var(--neon-purple);
+    border-radius: 10px;
+    background: white;
+    padding: 10px;
+}
+
+.payment-apps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.payment-app {
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.payment-app:hover {
+    border-color: var(--neon-magenta);
+    box-shadow: 0 0 20px var(--neon-magenta);
+    transform: translateY(-5px);
+}
+
+.payment-app img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FOOTER & PRIVACY NOTICE
+   ═══════════════════════════════════════════════════════════════════════════ */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.footer a {
+    color: var(--neon-cyan);
+    text-decoration: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONFETTI PARTICLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: var(--neon-pink);
+    position: absolute;
+    animation: confettiFall 3s linear forwards;
+    z-index: 9999;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .headline {
+        font-size: 2.5rem;
+    }
+    
+    .btn {
+        padding: 15px 35px;
+        font-size: 1.1rem;
+    }
+    
+    .scan-area {
+        width: 80vw;
+        height: 80vw;
+        max-width: 350px;
+        max-height: 350px;
+    }
+    
+    .donation-btn {
+        bottom: 10px;
+        right: 10px;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACCESSIBILITY
+   ═══════════════════════════════════════════════════════════════════════════ */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Focus styles for keyboard navigation */
+button:focus-visible, a:focus-visible {
+    outline: 3px solid var(--neon-cyan);
+    outline-offset: 3px;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     ANIMATED BACKGROUND PARTICLES
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div class="particles" aria-hidden="true">
+    <div class="particle triangle" style="top: 10%; left: 20%; animation-delay: 0s;"></div>
+    <div class="particle circle" style="top: 60%; left: 80%; animation-delay: 2s;"></div>
+    <div class="particle square" style="top: 30%; left: 70%; animation-delay: 1s;"></div>
+    <div class="particle triangle" style="top: 80%; left: 30%; animation-delay: 3s;"></div>
+    <div class="particle circle" style="top: 20%; left: 50%; animation-delay: 1.5s;"></div>
+    <div class="particle square" style="top: 70%; left: 10%; animation-delay: 2.5s;"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     LANDING SCREEN
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div id="landing" class="screen active">
+    <!-- Logo (ABHI&K AI Style) -->
+    <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="ABHI&K AI Logo">
+        <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ff00ff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#8000ff;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+        <polygon points="50,10 90,90 10,90" fill="none" stroke="url(#logoGrad)" stroke-width="4"/>
+        <circle cx="50" cy="60" r="15" fill="url(#logoGrad)"/>
+        <text x="50" y="68" font-family="monospace" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold">AI</text>
+    </svg>
+    
+    <h1 class="headline">SEE YOUR FUTURE</h1>
+    <p class="subtext">Tap to begin — place your hand or finger when prompted</p>
+    <button class="btn" id="startBtn" aria-label="Start biometric scan">
+        <span style="position: relative; z-index: 1;">START SCAN</span>
+    </button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SCANNING SCREEN
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div id="scanning" class="screen">
+    <p class="scan-instruction" id="instruction" role="alert" aria-live="polite"></p>
+    
+    <div class="scan-area">
+        <!-- Biometric icon will be injected here -->
+        <div id="biometricIcon"></div>
+        <div class="scan-line" aria-hidden="true"></div>
+    </div>
+    
+    <div class="progress-container">
+        <svg class="progress-ring" width="150" height="150">
+            <circle class="progress-ring-circle" 
+                    stroke-width="6" 
+                    fill="transparent" 
+                    r="65" 
+                    cx="75" 
+                    cy="75"
+                    stroke-dasharray="408.4"
+                    stroke-dashoffset="0"
+                    id="progressCircle"/>
+        </svg>
+        <div class="progress-text" id="countdown" aria-live="polite">10</div>
+    </div>
+    
+    <p class="status-message" id="statusMsg" aria-live="polite">Initializing neural probe...</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     RESULT SCREEN
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div id="result" class="screen">
+    <div class="access-badge" id="accessBadge">✓ FUTURE READY</div>
+    
+    <div class="meme-container">
+        <img id="memeImage" class="meme-image" src="" alt="Your future revealed">
+        <p class="meme-caption" id="memeCaption"></p>
+    </div>
+    
+    <div class="action-buttons">
+  <button class="btn-secondary" id="shareBtn" aria-label="Share your result">📤 SHARE</button>
+  <button class="btn-secondary" id="tryAgainBtn" aria-label="Try scanning again">🔄 TRY AGAIN</button>
+  <button class="doonation-btn" id="donateBtn" aria-label="Support the developer">❤️ DONATE</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     DONATION BUTTON
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<button class="donation-btn" id="donateBtn" aria-label="Support the developer">
+    ❤️ DONATE
+</button>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     DONATION MODAL
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div class="modal" id="donationModal" role="dialog" aria-labelledby="donationTitle" aria-modal="true">
+    <div class="modal-content">
+        <button class="modal-close" id="closeModal" aria-label="Close donation modal">&times;</button>
+        <h2 id="donationTitle">💖 Support the Developer</h2>
+        
+        <div class="upi-id" id="upiId" title="Click to copy">
+            <strong>UPI ID:</strong> 9546983729@upi
+        </div>
+        
+        <div class="qr-code">
+            <p style="margin-bottom: 10px; color: var(--text-secondary);">Scan QR Code</p>
+            <!-- REPLACE THIS BASE64 WITH YOUR ACTUAL UPI QR CODE -->
+            <img src="https://i.postimg.cc/x8ZXrF27/Whats-App-Image-2025-07-23-at-14-05-41-82d99099.jpg" 
+                 alt="UPI QR Code" 
+                 id="qrImage"
+                 style="background: white; padding: 20px; border-radius: 10px; width: 200px; height: 200px; object-fit: contain;">
+            <p style="margin-top: 10px; font-size: 0.9rem; color: #ff6b35;">
+                SCAN TO PAY ! THANKYOU !
+            </p>
+        </div>
+        
+        <p style="text-align: center; margin: 20px 0; color: var(--text-secondary);">Or pay via:</p>
+        
+        <div class="payment-apps">
+            <a href="#" class="payment-app" id="phonepeLink" data-app="phonepe">
+                <div style="font-size: 2.5rem;">📱</div>
+                <div>PhonePe</div>
+            </a>
+            <a href="#" class="payment-app" id="gpayLink" data-app="gpay">
+                <div style="font-size: 2.5rem;">🅖</div>
+                <div>GPay</div>
+            </a>
+            <a href="#" class="payment-app" id="paytmLink" data-app="paytm">
+                <div style="font-size: 2.5rem;">💳</div>
+                <div>Paytm</div>
+            </a>
+        </div>
+        
+        <p style="text-align: center; margin-top: 20px; font-size: 0.85rem; color: rgba(255,255,255,0.6);">
+            Thank you for supporting innovation! 🚀
+        </p>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     FOOTER & PRIVACY NOTICE
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+    ⚠️ This is a harmless prank. NO biometric data is captured or stored. 
+    Made with 💜 by <a href="https://i-m-er-abhi.vercel.app" target="_blank">Abhishek Kumar</a> | 
+    <a href="https://instagram.com/naturelensbyabhi" target="_blank">@naturelensbyabhi</a>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     JAVASCRIPT — ALL LOGIC
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// CONFIGURATION CONSTANTS
+// ═══════════════════════════════════════════════════════════════════════════
+const CONFIG = {
+    SCAN_DURATION_SECONDS: 10,   
+    // ⚠️ REPLACE THESE WITH YOUR ACTUAL MEME GIFS (base64 or file paths)
+    MEME_LIST: [
+        {
+            src: 'https://media.tenor.com/Nlrj31361dgAAAAM/smile-big-smile.gif',
+			caption: '🤣 lag gyi tumhari tohhh ! paap kam kiya kar ', 
+            captionHindi: 'भाई, तुम्हारा भविष्य: पूरा फिल्मी ड्रामा!'
+        },
+        {
+            src: 'https://media.tenor.com/brxNfY_oHe0AAAAM/chii-funny-viral.gif', // Placeholder 2
+            caption: '🤣 Future dekha? Ab tension lelo free mein! Aaaaaaa thuuuuuu !',
+            captionHindi: 'फ्यूचर देखा? अब टेंशन लेलो फ्री में!'
+        },
+        {
+            src: 'https://media.tenor.com/R9cMT8u2rvUAAAAM/indian-weird.gif', // Placeholder 3
+            caption: '😆 AI ne bola: Tera future toh Black Hole se bhi dark hai !',
+            captionHindi: 'AI ने बोला: तेरा भविष्य तो मीम मटेरियल है!'
+        }
+    ],
+    
+    STATUS_MESSAGES: [
+        'Initializing neural probe...',
+        'Analyzing biometric aura...',
+        'Scanning quantum fingerprint...',
+        'Decoding temporal patterns...',
+        'Consulting cosmic database...',
+        'Predicting a surprise...',
+        'Almost there...'
+    ],
+    
+    UPI_ID: '9546983729@fam', // Your actual UPI ID
+    
+    PAYMENT_LINKS: {
+        phonepe: 'phonepe://pay?pa=99546983729@fam&pn=Abhishek%20Kumar&cu=INR',
+        gpay: 'gpay://upi/pay?pa=9546983729@fam&pn=Abhishek%20Kumar&cu=INR',
+        paytm: 'paytmmp://pay?pa=9546983729@fam&pn=Abhishek%20Kumar&cu=INR'
+    }
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PLATFORM DETECTION
+// ═══════════════════════════════════════════════════════════════════════════
+function detectPlatform() {
+    const ua = navigator.userAgent.toLowerCase();
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    
+    return {
+        isAndroid: ua.includes('android'),
+        isIOS: /iphone|ipad|ipod/.test(ua),
+        isMobile: isTouchDevice && (ua.includes('mobile') || ua.includes('android') || /iphone|ipad|ipod/.test(ua)),
+        isWindows: ua.includes('windows'),
+        isTouchDevice: isTouchDevice
+    };
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SCREEN MANAGEMENT
+// ═══════════════════════════════════════════════════════════════════════════
+function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+    document.getElementById(screenId).classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// BIOMETRIC ICONS (SVG)
+// ═══════════════════════════════════════════════════════════════════════════
+const ICONS = {
+    fingerprint: `
+        <!-- Replace the SVG with this -->
+<img id="scannerGif"
+     src="https://media.tenor.com/9CkHkarE87MAAAAM/fingerprint-scanner.gif"
+     alt="Fingerprint scanner animation"
+     width="150" height="150"
+     style="display:block; border-radius:50%; object-fit:cover;" loading="lazy" />
+
+    `,
+    
+    palm: `
+       <!-- Replace the SVG with this -->
+<img id="scannerGif"
+     src="https://media.tenor.com/9CkHkarE87MAAAAM/fingerprint-scanner.gif"
+     alt="Fingerprint scanner animation"
+     width="150" height="150"
+     style="display:block; border-radius:50%; object-fit:cover;" loading="lazy" />
+
+    `
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// START SCAN
+// ═══════════════════════════════════════════════════════════════════════════
+function startScan() {
+    const platform = detectPlatform();
+    const instructionEl = document.getElementById('instruction');
+    const biometricIconEl = document.getElementById('biometricIcon');
+    
+    // Set instruction and icon based on platform
+    if (platform.isMobile) {
+        instructionEl.textContent = '👆 Place your FINGER on the screen and hold';
+        biometricIconEl.innerHTML = ICONS.fingerprint;
+    } else {
+        instructionEl.textContent = '✋ Place your HAND on the screen area below';
+        biometricIconEl.innerHTML = ICONS.palm;
+    }
+    
+    showScreen('scanning');
+    
+    // Start countdown
+    let timeLeft = CONFIG.SCAN_DURATION_SECONDS;
+    const countdownEl = document.getElementById('countdown');
+    const statusMsgEl = document.getElementById('statusMsg');
+    const progressCircle = document.getElementById('progressCircle');
+    const circumference = 2 * Math.PI * 65; // radius = 65
+    
+    progressCircle.style.strokeDasharray = circumference;
+    progressCircle.style.strokeDashoffset = 0;
+    
+    let messageIndex = 0;
+    
+    const interval = setInterval(() => {
+        timeLeft--;
+        countdownEl.textContent = timeLeft;
+        
+        // Update progress circle
+        const offset = circumference - (timeLeft / CONFIG.SCAN_DURATION_SECONDS) * circumference;
+        progressCircle.style.strokeDashoffset = offset;
+        
+        // Update status message
+        if (timeLeft % 1 === 0 && messageIndex < CONFIG.STATUS_MESSAGES.length) {
+            statusMsgEl.textContent = CONFIG.STATUS_MESSAGES[messageIndex];
+            messageIndex++;
+        }
+        
+        if (timeLeft <= 0) {
+            clearInterval(interval);
+            showResult();
+        }
+    }, 1000);
+}
+    
+// ═══════════════════════════════════════════════════════════════════════════
+// SHOW RESULT
+// ═══════════════════════════════════════════════════════════════════════════
+function showResult() {
+    // Pick random meme
+    const randomMeme = CONFIG.MEME_LIST[Math.floor(Math.random() * CONFIG.MEME_LIST.length)];
+    
+    document.getElementById('memeImage').src = randomMeme.src;
+    document.getElementById('memeCaption').textContent = randomMeme.caption;
+    
+    // Show access badge briefly, then show result
+    showScreen('result');
+    
+    const badge = document.getElementById('accessBadge');
+    badge.style.display = 'block';
+    
+    setTimeout(() => {
+        badge.style.display = 'none';
+        createConfetti();
+    }, 800);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CONFETTI EFFECT
+// ═══════════════════════════════════════════════════════════════════════════
+function createConfetti() {
+    const colors = ['#ff00ff', '#00ffff', '#8000ff', '#ff0080', '#ffaa00'];
+    
+    for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = Math.random() * 0.5 + 's';
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 3000);
+        }, i * 30);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// DONATION MODAL
+// ═══════════════════════════════════════════════════════════════════════════
+function openDonationModal() {
+    document.getElementById('donationModal').classList.add('active');
+}
+
+function closeDonationModal() {
+    document.getElementById('donationModal').classList.remove('active');
+}
+
+function copyUPI() {
+    const upiId = CONFIG.UPI_ID;
+    navigator.clipboard.writeText(upiId).then(() => {
+        const upiEl = document.getElementById('upiId');
+        const originalText = upiEl.innerHTML;
+        upiEl.innerHTML = '<strong>✓ Copied to clipboard!</strong>';
+        upiEl.style.background = 'rgba(0, 255, 0, 0.2)';
+        
+        setTimeout(() => {
+            upiEl.innerHTML = originalText;
+            upiEl.style.background = '';
+        }, 2000);
+    }).catch(err => {
+        alert('UPI ID: ' + upiId);
+    });
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PAYMENT APP LINKS
+// ═══════════════════════════════════════════════════════════════════════════
+function setupPaymentLinks() {
+    document.getElementById('phonepeLink').href = CONFIG.PAYMENT_LINKS.phonepe;
+    document.getElementById('gpayLink').href = CONFIG.PAYMENT_LINKS.gpay;
+    document.getElementById('paytmLink').href = CONFIG.PAYMENT_LINKS.paytm;
+    
+    // Fallback for desktop
+    document.querySelectorAll('.payment-app').forEach(app => {
+        app.addEventListener('click', (e) => {
+            const platform = detectPlatform();
+            if (!platform.isMobile) {
+                e.preventDefault();
+                alert('Please use a mobile device to pay via ' + app.textContent.trim() + '\n\nOr copy UPI ID: ' + CONFIG.UPI_ID);
+            }
+        });
+    });
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SHARE FUNCTIONALITY
+// ═══════════════════════════════════════════════════════════════════════════
+function shareResult() {
+    const shareData = {
+        title: 'See Your Future - AI Scan',
+        text: 'I just scanned my future with AI! 😂 Try it yourself!',
+        url: window.location.href
+    };
+    
+    if (navigator.share) {
+        navigator.share(shareData).catch(err => console.log('Share cancelled'));
+    } else {
+        // Fallback
+        const url = window.location.href;
+        navigator.clipboard.writeText(url).then(() => {
+            alert('Link copied to clipboard! Share it with friends 🚀');
+        }).catch(() => {
+            prompt('Copy this link to share:', url);
+        });
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// EVENT LISTENERS
+// ═══════════════════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+    // Start button
+    document.getElementById('startBtn').addEventListener('click', startScan);
+    
+    // Try again button
+    document.getElementById('tryAgainBtn').addEventListener('click', () => {
+        showScreen('landing');
+    });
+    
+    // Share button
+    document.getElementById('shareBtn').addEventListener('click', shareResult);
+    
+    // Donation button
+    document.getElementById('donateBtn').addEventListener('click', openDonationModal);
+    
+    // Close modal
+    document.getElementById('closeModal').addEventListener('click', closeDonationModal);
+    
+    // Copy UPI ID
+    document.getElementById('upiId').addEventListener('click', copyUPI);
+    
+    // Close modal on outside click
+    document.getElementById('donationModal').addEventListener('click', (e) => {
+        if (e.target.id === 'donationModal') {
+            closeDonationModal();
+        }
+    });
+    
+    // Setup payment links
+    setupPaymentLinks();
+    
+    // Keyboard accessibility
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeDonationModal();
+        }
+    });
+});
+
+// ═══════════════════════════════════════════════════════════════════════════
+// GRACEFUL DEGRADATION
+// ═══════════════════════════════════════════════════════════════════════════
+if (!window.Promise || !window.fetch) {
+    alert('Your browser is not supported. Please use a modern browser (Chrome, Firefox, Safari, Edge).');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CONSOLE EASTER EGG
+// ═══════════════════════════════════════════════════════════════════════════
+console.log('%c🚀 SEE YOUR FUTURE - Made by Abhishek Kumar', 'color: #ff00ff; font-size: 20px; font-weight: bold;');
+console.log('%c👨‍💻 Portfolio: https://i-m-er-abhi.vercel.app', 'color: #00ffff; font-size: 14px;');
+console.log('%c📸 Instagram: @naturelensbyabhi', 'color: #8000ff; font-size: 14px;');
+console.log('%c⚠️ This is a prank. No biometric data is collected!', 'color: #ffaa00; font-size: 12px;');
+const beep = new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg');
+
+  // start beep automatically after page loads or scan begins
+  window.addEventListener('load', () => {
+    setTimeout(() => beep.play(), 10000); // plays after 1 sec
+  });
+</script>
+
+</body>
+</html>
